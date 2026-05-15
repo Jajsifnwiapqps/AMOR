@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Para mi Diego Favorito ❤️</title>
+    <style>
+        /* (Se mantienen todos los estilos anteriores que ya tienes) */
+        :root { --primary: #ff6b81; --secondary: #ff4757; --dark: #1a1a1a; --soft: #fffafb; }
+        body { background-color: var(--dark); color: white; font-family: 'Segoe UI', sans-serif; margin: 0; overflow-x: hidden; scroll-behavior: smooth; }
+        .heart-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+        .floating-heart { position: absolute; color: var(--primary); opacity: 0.5; animation: move-up 8s linear infinite; }
+        @keyframes move-up { from { transform: translateY(100vh) scale(0); opacity: 1; } to { transform: translateY(-10vh) scale(1.5); opacity: 0; } }
+        header { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background: radial-gradient(circle, rgba(255,107,129,0.15) 0%, rgba(26,26,26,1) 80%); }
+        h1 { font-size: 3.5em; color: var(--primary); text-shadow: 0 0 15px rgba(255,107,129,0.4); margin: 0; }
+        .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; padding: 40px; max-width: 1400px; margin: 0 auto; }
+        .foto-card { height: 320px; perspective: 1000px; opacity: 0; transform: translateY(20px); transition: all 0.6s ease-out; }
+        .foto-card.visible { opacity: 1; transform: translateY(0); }
+        .card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1); transform-style: preserve-3d; cursor: pointer; }
+        .foto-card:hover .card-inner { transform: rotateY(180deg); }
+        .card-front, .card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.4); }
+        .card-back { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; transform: rotateY(180deg); display: flex; align-items: center; justify-content: center; padding: 15px; box-sizing: border-box; font-style: italic; font-size: 1em; text-align: center; font-weight: bold; }
+        img, video { width: 100%; height: 100%; object-fit: cover; }
+        #juego-seccion { background: #262626; margin: 50px auto; padding: 30px; border-radius: 20px; max-width: 450px; border: 2px dashed var(--primary); }
+        .grid-c { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 15px; }
+        .btn-carta { background: var(--primary); color: white; border: none; padding: 15px 40px; font-size: 1.1em; border-radius: 50px; cursor: pointer; margin: 40px auto; display: block; transition: 0.3s; }
+        #pagina-carta { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:var(--soft); color:#333; z-index:5000; padding:60px 20px; overflow-y:auto; }
+    </style>
+</head>
+<body>
+
+    <div class="heart-bg" id="heart-bg"></div>
+
+    <header>
+        <h1>Para Diego, con amor ❤️</h1>
+        <p>84 razones y momentos para sonreír</p>
+        <div style="margin-top: 20px; opacity: 0.6;">Baja para ver nuestra historia ↓</div>
+    </header>
+
+    <div class="gallery" id="galeria">
+        <div class="foto-card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <video src="static/fotos/video1.mp4" muted loop autoplay playsinline></video>
+                </div>
+                <div class="card-back">
+                    <p>"Si el mundo se detuviera en este instante, me gustaría que fuera justo aquí, contigo." 🌎❤️</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="foto-card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <video src="static/fotos/video2.mp4" muted loop autoplay playsinline></video>
+                </div>
+                <div class="card-back">
+                    <p>"No son solo segundos grabados, es mi vida siendo feliz a tu lado. Te amo, Diego." ✨🎬</p>
+                </div>
+            </div>
+        </div>
+        
+        </div>
+
+    <div id="juego-seccion">
+        <h3 style="color: var(--primary); margin-top:0;">Encuentra mi corazón 🎮</h3>
+        <div class="grid-c" id="grid-corazones"></div>
+        <p id="mensaje-victoria" style="display:none; color: var(--primary); font-weight:bold; margin-top:15px;">¡Eres el premio más grande de mi vida! 💋</p>
+    </div>
+
+    <button class="btn-carta" onclick="abrirCarta()">Leer carta final ✉️</button>
+
+    <div id="pagina-carta">
+        <button onclick="cerrarCarta()" style="position:fixed; top:20px; right:20px; background:var(--primary); color:white; border:none; border-radius:50%; width:40px; height:40px; cursor:pointer;">✕</button>
+        <div style="max-width:600px; margin:0 auto; font-family:Georgia, serif; line-height:1.8; font-size:1.2em;">
+            <h2 style="color:var(--primary); text-align:center;">Diego...</h2>
+            Escribo esto porque a veces las palabras no alcanzan. Estas 84 fotos y videos son apenas un pedacito de todo lo que siento por ti. Cada imagen tiene un recuerdo y cada recuerdo me hace quererte más.
+            <br><br>
+            Gracias por ser mi lugar seguro y mi aventura favorita.
+            <br><br>
+            Con mucho amor,
+            <div style="text-align:right; font-weight:bold; color:var(--primary); font-size:1.5em; margin-top:20px;">Lu ❤️</div>
+        </div>
+    </div>
+
+    <script>
+        // LISTA DE FRASES PARA LAS 84 FOTOS
+        const frases84 = [
+            "Eres mi persona favorita", "Gracias por hacerme sonreír", "Amo cada segundo contigo", "Eres mi sueño hecho realidad",
+            "Contigo todo es más bonito", "Mi lugar favorito es tu abrazo", "Gracias por ser mi apoyo", "Eres lo mejor de mi día",
+            "Te quiero más que ayer", "Eres mi sol en días nublados", "Amo nuestras locuras", "Tu risa es mi sonido favorito",
+            "Gracias por elegirme", "Eres mi mejor aventura", "Me encantas de pies a cabeza", "Contigo el tiempo vuela",
+            "Eres mi razón de ser feliz", "Amo nuestra complicidad", "Eres el hombre de mi vida", "Gracias por cuidarme tanto",
+            "Eres mi hogar", "Cada foto es un tesoro", "Amo tu forma de ser", "Eres único en el mundo",
+            "Gracias por tu paciencia", "Contigo soy yo misma", "Eres mi gran amor", "Amo nuestros planes juntos",
+            "Eres mi motivación", "Gracias por cada beso", "Eres mi mundo entero", "Amo crecer a tu lado",
+            "Eres mi mejor amigo", "Gracias por entenderme", "Eres puro arte", "Amo tus abrazos infinitos",
+            "Eres mi paz", "Gracias por hacerme fuerte", "Eres mi destino favorito", "Amo nuestra historia",
+            "Eres el más guapo", "Gracias por hacerme soñar", "Eres mi tesoro", "Amo tu corazón",
+            "Eres mi vida entera", "Gracias por los detalles", "Eres mi complemento", "Amo verte feliz",
+            "Eres mi orgullo", "Gracias por ser tú", "Eres mi rayo de luz", "Amo caminar contigo",
+            "Eres mi refugio", "Gracias por tu amor", "Eres mi estrella favorita", "Amo nuestras risas",
+            "Eres mi todo", "Gracias por hacerme mejor", "Eres mi valentía", "Amo tus ojos",
+            "Eres mi alegría", "Gracias por estar siempre", "Eres mi calma", "Amo nuestras charlas",
+            "Eres mi persona ideal", "Gracias por los recuerdos", "Eres mi suerte", "Amo tu sonrisa",
+            "Eres mi tesoro más grande", "Gracias por cada abrazo", "Eres mi inspiración", "Amo estar cerca de ti",
+            "Eres mi gran pasión", "Gracias por tu bondad", "Eres mi vida", "Amo nuestro futuro",
+            "Eres mi presente", "Gracias por la confianza", "Eres mi apoyo eterno", "Amo este viaje contigo",
+            "Eres mi todo y más", "Gracias por hacerme vibrar", "Eres mi amor eterno", "Te amo hoy y siempre"
+        ];
+
+        // Generar fotos
+        const galeria = document.getElementById('galeria');
+        for (let i = 1; i <= 84; i++) {
+            const card = document.createElement('div');
+            card.className = 'foto-card';
+            card.innerHTML = `
+                <div class="card-inner">
+                    <div class="card-front"><img src="static/fotos/foto${i}.jpeg" loading="lazy"></div>
+                    <div class="card-back">${frases84[i-1] || "Te amo"} ❤️</div>
+                </div>
+            `;
+            galeria.appendChild(card);
+        }
+
+        // Animación al bajar (Observer)
+        const obs = new IntersectionObserver((es) => {
+            es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.foto-card').forEach(c => obs.observe(c));
+
+        // Corazones flotantes
+        function ch() {
+            const h = document.createElement('div');
+            h.className = 'floating-heart'; h.innerHTML = '❤️';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            document.getElementById('heart-bg').appendChild(h);
+            setTimeout(() => h.remove(), 8000);
+        }
+        setInterval(ch, 700);
+
+        // Juego
+        const grid = document.getElementById('grid-corazones');
+        const win = Math.floor(Math.random() * 12);
+        for(let i=0; i<12; i++) {
+            const s = document.createElement('span');
+            s.style.fontSize='2em'; s.style.cursor='pointer'; s.innerHTML='🤍';
+            s.onclick = function() {
+                if(i===win) { this.innerHTML='💖'; document.getElementById('mensaje-victoria').style.display='block'; }
+                else { this.innerHTML='❌'; this.style.opacity='0.3'; }
+            }
+            grid.appendChild(s);
+        }
+
+        function abrirCarta() { document.getElementById('pagina-carta').style.display='block'; document.body.style.overflow='hidden'; }
+        function cerrarCarta() { document.getElementById('pagina-carta').style.display='none'; document.body.style.overflow='auto'; }
+    </script>
+</body>
+</html>
